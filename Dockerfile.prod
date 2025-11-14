@@ -1,0 +1,38 @@
+# Dockerfile.prod
+
+# --- STAGE 1: Build ---
+FROM golang:1.23-alpine AS builder
+
+# Set working directory
+WORKDIR /app
+
+# Install ca-certificates
+RUN apk add --no-cache ca-certificates
+
+# Salin file modul dan unduh dependensi
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Salin sisa source code
+COPY . .
+
+# Build aplikasi Go menjadi static binary
+RUN CGO_ENABLED=0 go build -ldflags "-s -w" -o ./app ./cmd/api/
+
+# --- STAGE 2: Final Image ---
+FROM alpine:latest
+
+# Set working directory
+WORKDIR /app
+
+# Salin sertifikat SSL dari stage builder
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+
+# Salin SATU-SATUNYA file yang kita butuh: binary 'app'
+COPY --from=builder /app/app .
+
+# Expose port yang digunakan
+EXPOSE 8080
+
+# Perintah untuk menjalankan aplikasi
+CMD ["./app"]

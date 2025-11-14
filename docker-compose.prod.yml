@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  # Service 1: Aplikasi Go (Produksi)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    ports:
+      - "8080:${APP_PORT:-8080}"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    restart: always # Best practice untuk produksi
+
+  # Service 2: Database (Produksi)
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always # Best practice untuk produksi
+
+volumes:
+  postgres_data:
+    driver: local

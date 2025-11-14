@@ -1,0 +1,17 @@
+# .gitignore
+
+# Biner dan log dari Air
+/tmp
+air.log
+
+# Go
+/vendor
+*.exe
+*.test
+*.out
+
+# Env file
+.env
+
+# OS-specific
+.DS_Store

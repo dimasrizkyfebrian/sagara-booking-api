@@ -1,0 +1,37 @@
+# docker-compose.yml
+
+version: "3.8"
+
+services:
+  # Service 1: Aplikasi Go (app)
+  app:
+    build: .
+    ports:
+      # Map port 8080 ke port 8080 di kontainer
+      - "8080:${APP_PORT:-8080}"
+    volumes:
+      - .:/app
+    env_file:
+      - .env # Load file .env untuk 'app'
+    depends_on:
+      - db # Pastikan 'db' jalan terlebih dahulu sebelum 'app'
+
+  # Service 2: Database (db)
+  db:
+    image: postgres:15-alpine # Image resmi Postgres
+    environment:
+      # Ambil variabel-variabel dari file .env
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      # Map port 5433 ke port 5432 di kontainer (5433 agar tidak bentrok dengan Postgres lokal)
+      - "5433:5432"
+    volumes:
+      # 'postgres_data' adalah 'named volume'
+      - postgres_data:/var/lib/postgresql/data
+
+# Definisi 'named volume'
+volumes:
+  postgres_data:
+    driver: local

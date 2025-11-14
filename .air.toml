@@ -1,0 +1,22 @@
+# .air.toml
+
+# Folder root proyek
+root = "."
+# Folder untuk menyimpan file binary hasil build
+tmp_dir = "tmp"
+
+[build]
+# Perintah untuk build.
+cmd = "go build -o ./tmp/app ./cmd/api/"
+# File binary yang akan dijalankan
+bin = "./tmp/app"
+# Ekstensi file yang akan diawasi
+include_ext = ["go", "env"]
+# Folder yang akan diabaikan
+exclude_dir = ["tmp", "vendor"]
+# Beri sedikit jeda (ms) setelah file berubah sebelum build
+delay = 1000 # 1 detik
+
+[misc]
+# Hapus file binary 'tmp/app' saat 'air' ditutup
+clean_on_exit = true
