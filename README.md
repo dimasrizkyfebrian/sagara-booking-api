@@ -32,7 +32,7 @@ Proyek ini mencakup semua fungsionalitas yang diminta, ditambah beberapa _best p
 
 ## 🚀 Cara Menjalankan Proyek
 
-Proyek ini dirancang untuk berjalan 100% di dalam Docker. Kamu tidak perlu meng-install Go atau Postgres di mesin lokalmu.
+Proyek ini dirancang untuk berjalan 100% di dalam Docker. Anda tidak perlu meng-install Go atau Postgres di mesin lokal.
 
 ### 1. Prasyarat
 
@@ -43,13 +43,13 @@ Proyek ini dirancang untuk berjalan 100% di dalam Docker. Kamu tidak perlu meng-
 1.  **Clone Repositori**
 
     ```bash
-    git clone https://[dimasrizkyfebrian]/sagara-booking-api.git
+    git clone https://dimasrizkyfebrian/sagara-booking-api.git
     cd sagara-booking-api
     ```
 
 2.  **Buat File `.env`**
     Buat file bernama `.env` di _root_ proyek dan salin konten di bawah ini.
-    _(Penting: Ganti `JWT_SECRET` dan `DB_PASSWORD` dengan nilai amanmu sendiri)_.
+    _(Penting: Ganti `JWT_SECRET` dan `DB_PASSWORD` dengan nilai aman Anda sendiri)_.
 
     ```ini
     # .env
@@ -59,14 +59,14 @@ Proyek ini dirancang untuk berjalan 100% di dalam Docker. Kamu tidak perlu meng-
 
     # --- JWT Configuration ---
     # Ganti dengan string acak yang SANGAT KUAT
-    JWT_SECRET=hPV0ym8YAGYhdOoJA9RETdz8J3jvX9uNKBqF8uWuhLdTLs8vlfYu9HTDkE/VAJ/TYFd/WPPtf2pcurU577tJVg=
+    JWT_SECRET=GANTI_DENGAN_STRING_RAHASIA_YANG_KUAT
 
     # --- Database Configuration (PostgreSQL) ---
     # Kredensial ini akan dipakai oleh Docker Compose untuk membuat DB
     DB_HOST=db
     DB_PORT=5432
     DB_USER=postgres
-    DB_PASSWORD=1Ce6ffa42a511
+    DB_PASSWORD=GANTI_DENGAN_PASSWORD_DB_YANG_KUAT
     DB_NAME=sagara_booking_db
     ```
 
@@ -80,7 +80,7 @@ Proyek ini dirancang untuk berjalan 100% di dalam Docker. Kamu tidak perlu meng-
     _(Gunakan `docker-compose up -d` untuk menjalankan di background)_.
 
 4.  **Selesai!**
-    - API kamu sekarang berjalan di `http://localhost:8080`
+    - API Anda sekarang berjalan di `http://localhost:8080`
     - Database dapat diakses dari luar (misal: DBeaver/Tableplus) di `localhost:5433`
 
 ## 📖 Dokumentasi API (Swagger)
